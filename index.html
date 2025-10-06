@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منوی رستوران</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="main-container">    
+    <div class="image-section">
+        <img src="robot.jpg" alt="تصویر رستوران">
+    </div>
+    <div class="main-form">
+        <h1>منوچه</h1>
+        <h2>ساخت منو آنلاین</h2>
+        <form id="signupForm">
+            <label>نام فروشگاه</label>
+            <input id="storename" type="text" placeholder="مثلا شاورما اصیل">
+            
+            <label>شماره تماس</label>
+            <input id="phonenumber" type="text" placeholder="09123456789">
+            
+            <label>استان</label>
+            <select id="province">
+                <option value="">انتخاب کنید</option>
+                <option value="تهران">تهران</option>
+                <option value="اصفهان">اصفهان</option>
+                <option value="شیراز">شیراز</option>
+                <option value="هرمزگان">هرمزگان</option>
+            </select>
+            
+            <label>شهر</label>
+            <select id="city">
+                <option value="">ابتدا استان را انتخاب کنید</option>
+            </select>
+            
+            <label>آدرس</label>
+            <input id="address" type="text" placeholder="الهیه">
+            
+            <button type="submit">ورود به منوچه</button>
+        </form>
+    </div>
+</div>    
+
+<script>
+  // شهرها بر اساس استان
+  const cityOptions = {
+    "تهران": ["تهران", "دماوند", "قدس", "اسلام شهر"],
+    "اصفهان": ["اصفهان", "کاشان", "خمینی شهر"],
+    "شیراز": ["شیراز", "مرودشت", "لار"],
+    "هرمزگان": ["کیش", "بندرعباس", "قشم"]
+  };
+
+  const provinceSelect = document.getElementById("province");
+  const citySelect = document.getElementById("city");
+
+  provinceSelect.addEventListener("change", function () {
+    const selectedProvince = this.value;
+    citySelect.innerHTML = "";
+
+    if (cityOptions[selectedProvince]) {
+      cityOptions[selectedProvince].forEach(function (city) {
+        const option = document.createElement("option");
+        option.value = city;
+        option.textContent = city;
+        citySelect.appendChild(option);
+      });
+    } else {
+      const defaultOption = document.createElement("option");
+      defaultOption.textContent = "ابتدا استان را انتخاب کنید";
+      citySelect.appendChild(defaultOption);
+    }
+  });
+
+  // ذخیره اطلاعات فرم
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const storeName = document.getElementById("storename").value.trim();
+    const phone = document.getElementById("phonenumber").value.trim();
+    const province = document.getElementById("province").value;
+    const city = document.getElementById("city").value;
+    const address = document.getElementById("address").value.trim();
+
+    const formData = {
+      storeName,
+      phone,
+      province,
+      city,
+      address
+    };
+
+    localStorage.setItem("restaurantForm", JSON.stringify(formData));
+
+    alert("اطلاعات با موفقیت ذخیره شد ✅");
+    this.reset();
+  });
+</script>
+</body>
+</html>
